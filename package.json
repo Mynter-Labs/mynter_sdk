@@ -1,0 +1,35 @@
+{
+  "name": "@mynter-labs/sdk",
+  "version": "0.1.0",
+  "description": "Read-only Uniswap v4 market helpers and bounded agent strategies for Mynter.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "default": "./dist/index.js" },
+    "./markets": { "types": "./dist/markets.d.ts", "import": "./dist/markets.js", "default": "./dist/markets.js" },
+    "./strategies": { "types": "./dist/strategies.d.ts", "import": "./dist/strategies.js", "default": "./dist/strategies.js" }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "tsx --test tests/*.test.ts",
+    "prepack": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mynter-Labs/mynter_sdk.git"
+  },
+  "homepage": "https://github.com/Mynter-Labs/mynter_sdk",
+  "bugs": { "url": "https://github.com/Mynter-Labs/mynter_sdk/issues" },
+  "keywords": ["mynter", "uniswap", "ethereum", "liquidity", "agents", "sdk"],
+  "engines": { "node": ">=20" },
+  "peerDependencies": { "viem": "^2.38.5" },
+  "devDependencies": {
+    "@types/node": "^22",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "viem": "^2.38.5"
+  }
+}
